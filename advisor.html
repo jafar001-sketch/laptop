@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>بخش ۶: دستیار هوشمند خرید و چک‌لیست تست لپ‌تاپ</title>
+    <title>درس ۷: تمرین عملی و جمع‌بندی مبانی کامپیوتر</title>
     <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body data-page="advisor">
@@ -13,55 +13,60 @@
         <div class="container">
             <div class="hero-inner">
                 <span class="hero-pill">درس ۷ از ۷ • جمع‌بندی و تمرین عملی</span>
-                <h1>انتخاب سیستم مناسب شما و چک‌لیست ساده تست لپ‌تاپ</h1>
-                <p>هرچه در ۶ درس قبل یاد گرفتید را اینجا عملی کنید: مشخصات مناسب خود را پیدا کنید و موقع خرید قدم‌به‌قدم چک کنید</p>
+                <h1>تمرین شناخت یک سیستم و چک‌لیست بررسی سلامت کامپیوتر</h1>
+                <p>هرچه در ۶ درس قبل یاد گرفتید را اینجا امتحان کنید: ببینید هر نوع کار به چه سخت‌افزاری نیاز دارد و چطور مشخصات یک دستگاه را بررسی کنید</p>
             </div>
         </div>
     </section>
 
     <main class="container">
         <section class="section-card">
+            <div class="plain-tip">
+                <div class="plain-tip-title">💡 این بخش یک تمرین یادگیری است!</div>
+                <p>این صفحه راهنمای فروش یا قیمت نیست؛ فقط کمک می‌کند در عمل ببینید <strong>نوع کار</strong>، <strong>سطح قدرت</strong>، <strong>وزن</strong> و <strong>نوع نمایشگر</strong> چطور کنار هم قرار می‌گیرند تا یک کامپیوتر کامل را درست بشناسید.</p>
+            </div>
+
             <div id="final-advisor" class="dark-panel" style="margin-top: 0; border: 2px solid #3b82f6;">
                 <div style="text-align:center; margin-bottom:18px;">
                     <span style="display:inline-block; background:rgba(16, 185, 129, 0.2); color:#6ee7b7; font-size:0.76rem; font-weight:800; padding:4px 12px; border-radius:999px; margin-bottom:6px;">
-                        🎯 جمع‌بندی هوشمند کل راهنما
+                        🧩 تمرین تطبیق قطعات با کاربرد
                     </span>
-                    <h2 style="font-size:1.35rem; font-weight:900;">دستیار انتخاب نهایی سیستم و لپ‌تاپ من</h2>
-                    <p style="font-size:0.85rem; color:#cbd5e1; margin-top:4px;">۴ گزینه زیر را مطابق شرایط خود انتخاب کنید تا نسخه دقیق سخت‌افزار و مدل‌های پیشنهادی را دریافت کنید:</p>
+                    <h2 style="font-size:1.35rem; font-weight:900;">برای هر نوع کار، معمولاً چه قطعاتی لازم است؟</h2>
+                    <p style="font-size:0.85rem; color:#cbd5e1; margin-top:4px;">۴ گزینه‌ی زیر را عوض کنید تا ترکیب سخت‌افزاری متناسب با آن سناریو و دلیل علمی‌اش را ببینید:</p>
                 </div>
 
                 <div class="grid-2" style="margin-bottom: 16px;">
                     <div>
-                        <label style="font-size:0.78rem; font-weight:700; color:#cbd5e1; display:block; margin-bottom:4px;">۱. کاربری اصلی شما چیست؟</label>
+                        <label style="font-size:0.78rem; font-weight:700; color:#cbd5e1; display:block; margin-bottom:4px;">۱. نوع کاربری (سناریو):</label>
                         <select id="wiz-usage" class="select-control" onchange="runFinalAdvisor()">
                             <option value="daily">روزمره و آفیس (وب‌گردی، فیلم، حسابداری و کلاس آنلاین)</option>
                             <option value="office_dev">برنامه‌نویسی، تحلیل داده و کار اداری سنگین</option>
                             <option value="creative">طراحی و تدوین (فتوشاپ، پریمیر، افترافکت و تولید محتوا)</option>
-                            <option value="gaming">گیمینگ (بازی‌های روز دنیا با نرخ فریم روان)</option>
+                            <option value="gaming">بازی‌های رایانه‌ای (اجرای روان بازی‌های سه‌بعدی)</option>
                             <option value="rugged_field">مهندسی، رندر سه‌بعدی و محیط‌های صنعتی</option>
                         </select>
                     </div>
                     <div>
-                        <label style="font-size:0.78rem; font-weight:700; color:#cbd5e1; display:block; margin-bottom:4px;">۲. رده بودجه شما چطور است؟</label>
+                        <label style="font-size:0.78rem; font-weight:700; color:#cbd5e1; display:block; margin-bottom:4px;">۲. سطح سخت‌افزار:</label>
                         <select id="wiz-budget" class="select-control" onchange="runFinalAdvisor()">
-                            <option value="mid">میان‌رده و منطقی (بهترین ارزش خرید)</option>
-                            <option value="eco">قیمت اقتصادی (کاهش هزینه‌ها)</option>
-                            <option value="pro">حرفه‌ای و بالارده (کیفیت ساخت و سرعت بالا)</option>
+                            <option value="mid">متعادل / استاندارد (مناسب اکثر کاربران)</option>
+                            <option value="eco">پایه و سبک (حداقل سخت‌افزار لازم)</option>
+                            <option value="pro">پیشرفته و سنگین (بالاترین سرعت و کیفیت)</option>
                         </select>
                     </div>
                     <div>
-                        <label style="font-size:0.78rem; font-weight:700; color:#cbd5e1; display:block; margin-bottom:4px;">۳. اولویت جابه‌جایی و باتری:</label>
+                        <label style="font-size:0.78rem; font-weight:700; color:#cbd5e1; display:block; margin-bottom:4px;">۳. اولویت طراحی دستگاه:</label>
                         <select id="wiz-portability" class="select-control" onchange="runFinalAdvisor()">
-                            <option value="portable">سبکی و باتری (وزن زیر ۱.۵ کیلو و شارژدهی طولانی)</option>
-                            <option value="balanced">تعادل بین وزن و قدرت برایم مهم است</option>
-                            <option value="desktop_rep">قدرت خام (بیشتر روی میز است و حداکثر قدرت را می‌خواهم)</option>
+                            <option value="portable">سبک و کم‌مصرف (باتری طولانی و حمل آسان)</option>
+                            <option value="balanced">تعادل بین وزن و قدرت</option>
+                            <option value="desktop_rep">قدرت خام (بیشتر ثابت روی میز و خنک‌کنندگی قوی)</option>
                         </select>
                     </div>
                     <div>
-                        <label style="font-size:0.78rem; font-weight:700; color:#cbd5e1; display:block; margin-bottom:4px;">۴. ترجیح صفحه نمایش:</label>
+                        <label style="font-size:0.78rem; font-weight:700; color:#cbd5e1; display:block; margin-bottom:4px;">۴. نوع نمایشگر:</label>
                         <select id="wiz-screen" class="select-control" onchange="runFinalAdvisor()">
                             <option value="matte_ips">غیرلمسی مات (ضد بازتاب نور) با پنل IPS</option>
-                            <option value="oled_vivid">نمایشگر OLED فوق‌باکیفیت برای فیلم و طراحی</option>
+                            <option value="oled_vivid">نمایشگر OLED با رنگ و کنتراست بسیار بالا</option>
                             <option value="touch_pen">صفحه نمایش لمسی (Touch) و ۳۶۰ درجه با قلم</option>
                         </select>
                     </div>
@@ -70,19 +75,19 @@
                 <div id="wiz-output" class="dark-card-sub" style="background: rgba(15, 23, 42, 0.85); border-color: rgba(96, 165, 250, 0.35);"></div>
             </div>
 
-            <!-- چک‌لیست تعاملی تست لپ‌تاپ -->
+            <!-- چک‌لیست تعاملی بررسی سلامت کامپیوتر -->
             <div style="margin-top:26px;">
                 <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
                     <div>
-                        <h2 class="sub-heading" style="margin:0;">✅ چک‌لیست ۸ مرحله‌ای تست لپ‌تاپ (نو و استوک)</h2>
-                        <p style="font-size:0.82rem; color:var(--text-muted); margin-top:2px;">وضعیت تیک‌ها در مرورگر شما ذخیره می‌شود تا هنگام خرید در مغازه از آن استفاده کنید.</p>
+                        <h2 class="sub-heading" style="margin:0;">✅ چک‌لیست ۸ مرحله‌ای بررسی مشخصات و سلامت یک لپ‌تاپ</h2>
+                        <p style="font-size:0.82rem; color:var(--text-muted); margin-top:2px;">روی یک لپ‌تاپ واقعی تمرین کنید؛ وضعیت تیک‌ها در مرورگر شما ذخیره می‌شود.</p>
                     </div>
                     <button type="button" class="pill-btn" onclick="resetChecklist()">🔄 پاک کردن تیک‌ها</button>
                 </div>
 
                 <div class="inner-box" style="margin-bottom:14px;">
                     <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.8rem; font-weight:700; margin-bottom:6px;">
-                        <span>پیشرفت بررسی دستگاه:</span>
+                        <span>پیشرفت تمرین بررسی دستگاه:</span>
                         <span id="checklist-progress-text" style="color:var(--emerald);">0 از 8 مورد</span>
                     </div>
                     <div class="progress-bar-wrap">

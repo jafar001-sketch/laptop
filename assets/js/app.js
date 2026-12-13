@@ -13,7 +13,7 @@
         { id: 'brands', href: 'brands.html', label: 'درس ۴: برندها' },
         { id: 'ports', href: 'ports.html', label: 'درس ۵: پورت‌ها' },
         { id: 'gpu', href: 'gpu.html', label: 'درس ۶: گرافیک (GPU)' },
-        { id: 'advisor', href: 'advisor.html', label: 'درس ۷: تمرین و خرید' }
+        { id: 'advisor', href: 'advisor.html', label: 'درس ۷: تمرین و جمع‌بندی' }
     ];
 
     function applyTheme(theme) {
@@ -129,7 +129,7 @@
                                 <span id="theme-icon">🌙</span>
                                 <span id="theme-label">حالت تاریک</span>
                             </button>
-                            <a href="advisor.html" class="btn-advisor-jump">🎯 دستیار خرید</a>
+                            <a href="advisor.html" class="btn-advisor-jump">🧩 تمرین عملی</a>
                         </div>
                     </div>
                     <nav class="nav-bar" aria-label="بخش‌های راهنما">

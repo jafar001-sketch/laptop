@@ -5,7 +5,7 @@ const CHECKLIST_KEY = 'laptop_hw_guide_checklist_v1';
 const checklistItems = [
     { id: 'c1', title: 'تست صفحه نمایش و پیکسل سوخته', desc: 'در تصاویر تمام مشکی، سفید، قرمز، سبز و آبی به دنبال لکه نوری (Backlight Bleed) یا پیکسل خاموش بگردید.' },
     { id: 'c2', title: 'بررسی سلامت و درصد باتری (Battery Report)', desc: 'در ویندوز با دستور powercfg /batteryreport تعداد سیکل و ظرفیت واقعی باتری را با ظرفیت کارخانه مقایسه کنید.' },
-    { id: 'c3', title: 'تطابق دقیق مشخصات با فاکتور', desc: 'در Task Manager و dxdiag مدل دقیق پردازنده (مثل G1/G7 یا U/H)، حجم رم، SSD و گرافیک را چک کنید.' },
+    { id: 'c3', title: 'بررسی دقیق مشخصات واقعی در ویندوز', desc: 'در Task Manager و dxdiag مدل دقیق پردازنده (مثل G1/G7 یا U/H)، حجم رم، SSD و گرافیک را بخوانید و تمرین کنید.' },
     { id: 'c4', title: 'تست سلامت SSD (CrystalDiskInfo)', desc: 'میزان کارکرد و درصد سلامت (Health Status) هارد/SSD را بررسی کنید تا بالای ۹۰٪ باشد.' },
     { id: 'c5', title: 'بررسی دمای سیستم و صدای فن', desc: 'با چند دقیقه کار نیمه‌سنگین یا بنچمارک مطمئن شوید فن صدای غیرعادی (خرخر) ندارد و دستگاه بیش از حد داغ نمی‌شود.' },
     { id: 'c6', title: 'تست تمام کلیدهای کیبورد و تاچ‌پد', desc: 'یک سایت تست کیبورد آنلاین یا Notepad باز کنید و تمام کلیدها، بک‌لایت و کلیک‌های تاچ‌پد را امتحان کنید.' },
@@ -128,7 +128,7 @@ window.runFinalAdvisor = function () {
     }
 
     out.innerHTML = `
-        <div style="font-weight:900; font-size:1rem; color:#38bdf8; margin-bottom:12px;">📋 نسخه سخت‌افزاری پیشنهادی آماده برای شما:</div>
+        <div style="font-weight:900; font-size:1rem; color:#38bdf8; margin-bottom:12px;">🧩 ترکیب سخت‌افزاری نمونه برای این نوع کار:</div>
         <div class="grid-2" style="font-size:0.83rem; margin-bottom:12px;">
             <div style="background:rgba(255,255,255,0.06); padding:10px 12px; border-radius:10px;">
                 <span style="color:#94a3b8; display:block; font-size:0.75rem;">🧠 پردازنده (CPU):</span>
@@ -152,8 +152,8 @@ window.runFinalAdvisor = function () {
             </div>
         </div>
         <div style="background:rgba(16, 185, 129, 0.16); border:1px solid rgba(52, 211, 153, 0.35); padding:12px; border-radius:12px; font-size:0.82rem;">
-            <div style="margin-bottom:4px;">🏷️ <strong>سری‌ها و مدل‌های پیشنهادی:</strong> <span class="mono ltr" style="color:#6ee7b7;">${models}</span></div>
-            <div>💡 <strong>نکته کلیدی:</strong> <span style="color:#e2e8f0;">${note}</span></div>
+            <div style="margin-bottom:4px;">🏷️ <strong>نمونه سری‌های شناخته‌شده در این رده:</strong> <span class="mono ltr" style="color:#6ee7b7;">${models}</span></div>
+            <div>💡 <strong>دلیل فنی (برای یادگیری):</strong> <span style="color:#e2e8f0;">${note}</span></div>
         </div>
     `;
 };
