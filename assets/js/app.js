@@ -6,14 +6,14 @@
     let fontInjected = false;
 
     const NAV_ITEMS = [
-        { id: 'home', href: 'index.html', label: '🏠 خانه' },
-        { id: 'fundamentals', href: 'fundamentals.html', label: '۰. مبانی (GB/MB و رزولوشن)' },
-        { id: 'basics', href: 'basics.html', label: '۱. پردازنده (G1 تا HX و AMD)' },
-        { id: 'generations', href: 'generations.html', label: '۲. جدول نسل‌ها و رم DDR' },
-        { id: 'brands', href: 'brands.html', label: '۳. ۲۲ برند لپ‌تاپ' },
-        { id: 'ports', href: 'ports.html', label: '۴. پورت‌ها و USB' },
-        { id: 'gpu', href: 'gpu.html', label: '۵. کارت گرافیک (GPU)' },
-        { id: 'advisor', href: 'advisor.html', label: '۶. دستیار خرید و تست' }
+        { id: 'home', href: 'index.html', label: '🏠 شروع' },
+        { id: 'fundamentals', href: 'fundamentals.html', label: 'درس ۱: مبانی و واحدها' },
+        { id: 'basics', href: 'basics.html', label: 'درس ۲: پردازنده (CPU)' },
+        { id: 'generations', href: 'generations.html', label: 'درس ۳: نسل‌ها و رم' },
+        { id: 'brands', href: 'brands.html', label: 'درس ۴: برندها' },
+        { id: 'ports', href: 'ports.html', label: 'درس ۵: پورت‌ها' },
+        { id: 'gpu', href: 'gpu.html', label: 'درس ۶: گرافیک (GPU)' },
+        { id: 'advisor', href: 'advisor.html', label: 'درس ۷: تمرین و خرید' }
     ];
 
     function applyTheme(theme) {
@@ -116,8 +116,8 @@
                                 </svg>
                             </div>
                             <div>
-                                <div class="brand-title">مرجع جامع سخت‌افزار کامپیوتر و لپ‌تاپ</div>
-                                <div class="brand-sub">پردازنده‌ها (G1/G4/G7 تا Ultra)، نسل‌های رم، ۲۲ برند جهانی و ژاپنی، پورت‌ها و گرافیک</div>
+                                <div class="brand-title">آموزش ساده‌ی مبانی کامپیوتر و لپ‌تاپ</div>
+                                <div class="brand-sub">یادگیری قدم‌به‌قدم و قابل درک برای همه — از صفر تا شناخت کامل قطعات</div>
                             </div>
                         </a>
                         <div class="header-actions">
@@ -143,15 +143,15 @@
         if (footerEl) {
             footerEl.innerHTML = `
                 <div class="container">
-                    <strong>مرجع جامع و هوشمند سخت‌افزار کامپیوتر و لپ‌تاپ</strong> — نسخه چندبخشی و بهینه‌شده برای GitHub Pages •
-                    <a href="index.html">صفحه اصلی</a> •
-                    <a href="fundamentals.html">مبانی و رزولوشن</a> •
-                    <a href="basics.html">پسوندهای CPU</a> •
-                    <a href="generations.html">نسل‌ها و رم</a> •
-                    <a href="brands.html">برندها</a> •
-                    <a href="ports.html">پورت‌ها</a> •
-                    <a href="gpu.html">گرافیک</a> •
-                    <a href="advisor.html">دستیار خرید</a>
+                    <strong>آموزش ساده‌ی مبانی کامپیوتر و لپ‌تاپ</strong> — طراحی‌شده برای یادگیری عمومی و قابل درک •
+                    <a href="index.html">نقشه راه</a> •
+                    <a href="fundamentals.html">درس ۱</a> •
+                    <a href="basics.html">درس ۲</a> •
+                    <a href="generations.html">درس ۳</a> •
+                    <a href="brands.html">درس ۴</a> •
+                    <a href="ports.html">درس ۵</a> •
+                    <a href="gpu.html">درس ۶</a> •
+                    <a href="advisor.html">درس ۷</a>
                 </div>
             `;
         }

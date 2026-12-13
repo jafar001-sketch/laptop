@@ -81,7 +81,7 @@ body {
     font-family: 'Vazirmatn', 'Vazir', 'IRANSans', 'Segoe UI', Tahoma, 'Noto Sans Arabic', Arial, sans-serif;
     background-color: var(--bg-body);
     color: var(--text-main);
-    line-height: 1.75;
+    line-height: 1.85;
     font-size: 15px;
     -webkit-font-smoothing: antialiased;
     transition: background-color 0.25s ease, color 0.25s ease;
@@ -861,6 +861,80 @@ tbody tr:last-child td {
     background: var(--emerald-soft);
     border: 1px solid var(--emerald-border);
     color: var(--text-main);
+}
+
+/* باکس «به زبان خیلی ساده» در ابتدای هر درس */
+.plain-tip {
+    background: linear-gradient(135deg, var(--primary-soft), var(--emerald-soft));
+    border: 1px solid var(--primary-border);
+    border-right: 5px solid var(--primary);
+    border-radius: 16px;
+    padding: 16px 18px;
+    margin-bottom: 18px;
+}
+
+.plain-tip-title {
+    font-weight: 900;
+    font-size: 0.95rem;
+    color: var(--primary-dark);
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.plain-tip p, .plain-tip ul {
+    font-size: 0.87rem;
+    color: var(--text-secondary);
+}
+
+.plain-tip ul {
+    padding-right: 20px;
+    margin-top: 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+/* واژه‌نامه سریع درون درس */
+.glossary-row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin-top: 12px;
+}
+@media (min-width: 768px) {
+    .glossary-row { grid-template-columns: repeat(3, 1fr); }
+}
+
+.glossary-item {
+    background: var(--bg-subtle);
+    border: 1px solid var(--border-light);
+    border-radius: 12px;
+    padding: 11px 13px;
+    font-size: 0.81rem;
+    color: var(--text-secondary);
+}
+
+.glossary-item strong {
+    color: var(--text-main);
+    display: block;
+    margin-bottom: 2px;
+}
+
+/* شماره درس در کارت‌های صفحه اصلی */
+.lesson-num {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: #fff;
+    font-weight: 900;
+    font-size: 0.86rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
 }
 
 /* کد درون‌متنی */
