@@ -78,9 +78,16 @@ window.decodeCPUText = function (val) {
 
     const q = trimmed.toLowerCase();
     let brand = 'Intel Core';
-    if (q.includes('ryzen')) brand = 'AMD Ryzen';
+    if (q.includes('threadripper')) brand = 'AMD Ryzen Threadripper';
+    else if (q.includes('athlon')) brand = 'AMD Athlon (اقتصادی)';
+    else if (q.includes('ryzen')) brand = 'AMD Ryzen';
     else if (q.includes('snapdragon')) brand = 'Qualcomm Snapdragon (ARM)';
-    else if (/\bapple\b|\bm[1-4]\b/i.test(q)) brand = 'Apple Silicon (ARM)';
+    else if (/\bapple\b|\bm[1-4]\b/i.test(q) && !q.includes('m3-')) brand = 'Apple Silicon (ARM)';
+    else if (q.includes('celeron')) brand = 'Intel Celeron (اقتصادی پایه)';
+    else if (q.includes('pentium')) brand = 'Intel Pentium (اقتصادی)';
+    else if (q.includes('atom')) brand = 'Intel Atom (فوق‌کم‌مصرف قدیمی)';
+    else if (q.includes('xeon')) brand = 'Intel Xeon (سرور و ایستگاه کاری)';
+    else if (/core\s*m[357]?/i.test(q)) brand = 'Intel Core M (بدون فن)';
     else if (q.includes('ultra')) brand = 'Intel Core Ultra';
     else if (/\bn(100|150|200|305|95|97)\b/i.test(q)) brand = 'Intel N-Series (اقتصادی)';
 

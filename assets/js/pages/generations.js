@@ -104,7 +104,21 @@ window.runGenLookup = function (val) {
     }
 
     let match = null;
-    if (/\bapple\b|\bm([1-4])\b/i.test(q)) {
+    if (q.includes('celeron')) {
+        match = window.generationsData.find(g => g.series.startsWith('Celeron'));
+    } else if (q.includes('pentium')) {
+        match = window.generationsData.find(g => g.series.startsWith('Pentium'));
+    } else if (q.includes('atom')) {
+        match = window.generationsData.find(g => g.series.startsWith('Atom'));
+    } else if (q.includes('xeon')) {
+        match = window.generationsData.find(g => g.series.startsWith('Xeon'));
+    } else if (/core\s*m[357]?/i.test(q) || /\bm[357]-\d/i.test(q)) {
+        match = window.generationsData.find(g => g.series.startsWith('Core M'));
+    } else if (q.includes('athlon')) {
+        match = window.generationsData.find(g => g.series.startsWith('Athlon'));
+    } else if (q.includes('threadripper')) {
+        match = window.generationsData.find(g => g.series.includes('Threadripper'));
+    } else if (/\bapple\b|\bm([1-4])\b/i.test(q)) {
         const m = q.match(/\bm([1-4])\b/i);
         if (m) match = window.generationsData.find(g => g.brand === 'Apple' && g.genNum === parseInt(m[1], 10));
     } else if (q.includes('snapdragon')) {

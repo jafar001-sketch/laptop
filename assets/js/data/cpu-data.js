@@ -109,10 +109,30 @@ window.cpuSuffixesData = [
         group: 'legacy',
         code: 'N-Series',
         badgeCls: 'badge-amber',
-        subtitle: 'جایگزین Celeron / Pentium',
+        subtitle: 'جایگزین جدید Celeron / Pentium',
         title: 'اقتصادی و پایه برای مینی‌پی‌سی و لپ‌تاپ ارزان',
         desc: 'مصرف بسیار کم و قیمت پایین برای کارهای روزمره سبک، آموزش آنلاین، صندوق فروشگاه و مینی‌پی‌سی‌های خانگی. برای تدوین و بازی ساخته نشده‌اند.',
         example: 'Intel N100 / N200 / Core i3-N305'
+    },
+    {
+        vendor: 'Intel',
+        group: 'legacy',
+        code: 'Celeron / Pentium / Atom',
+        badgeCls: 'badge-slate',
+        subtitle: 'سری‌های اقتصادی و پایه اینتل (تا ۲۰۲۲)',
+        title: 'مناسب فقط کارهای خیلی سبک روزمره',
+        desc: 'Atom: ضعیف‌ترین و کم‌مصرف‌ترین (تبلت و نت‌بوک قدیمی). Celeron: پایه‌ترین پردازنده لپ‌تاپ و کیس ارزان. Pentium (Gold / Silver): یک پله قوی‌تر از Celeron و کمی ضعیف‌تر از Core i3. از ۲۰۲۳ با سری N جایگزین شدند.',
+        example: 'Celeron N4020 / Pentium Gold 7505'
+    },
+    {
+        vendor: 'Intel',
+        group: 'legacy',
+        code: 'Core M / Xeon',
+        badgeCls: 'badge-purple',
+        subtitle: 'بدون فن (Core M) و سرور (Xeon)',
+        title: 'دو خانواده‌ی خاص اینتل',
+        desc: 'Core M (m3 / m5 / m7): بسیار کم‌مصرف و بدون فن برای اولترابوک‌ها و تبلت‌های سبک قدیمی. Xeon: پردازنده بسیار بادوام سرور و ایستگاه‌های کاری مهندسی با پشتیبانی از رم ECC (ضدخطا).',
+        example: 'Core m3-8100Y / Xeon E5-2680'
     },
 
     /* ===== پسوندهای دسکتاپ اینتل ===== */
@@ -299,6 +319,34 @@ window.cpuPresets = {
         suffix: 'بدون پسوند (توان ۶ وات بسیار کم‌مصرف با ۴ هسته E-Core)',
         verdict: 'فقط برای وب‌گردی سبک، آفیس، مینی‌پی‌سی خانگی و صندوق فروشگاهی.'
     },
+    'Celeron N4020': {
+        brand: 'Intel (اینتل)',
+        tier: 'Celeron (اقتصادی‌ترین و پایه‌ترین رده اینتل)',
+        gen: 'معماری Gemini Lake Refresh (عرضه اواخر ۲۰۱۹)',
+        suffix: 'سری N (فوق‌کم‌مصرف ۶ وات، ۲ هسته‌ای بدون فن)',
+        verdict: 'فقط مناسب کارهای خیلی سبک مثل تایپ، ورد و ویدیو؛ با چندین تب مرورگر کُند می‌شود.'
+    },
+    'Pentium Gold 7505': {
+        brand: 'Intel (اینتل)',
+        tier: 'Pentium Gold (یک پله قوی‌تر از Celeron، زیر Core i3)',
+        gen: 'معماری Tiger Lake (عرضه اواخر ۲۰۲۰)',
+        suffix: 'Gold (در لپ‌تاپ و دسکتاپ‌های اقتصادی با گرافیک داخلی UHD)',
+        verdict: 'برای کار اداری ساده، کلاس آنلاین و مرور وب روان، بهتر از Celeron عمل می‌کند.'
+    },
+    'Core m3-8100Y': {
+        brand: 'Intel (اینتل)',
+        tier: 'Core M (فوق‌کم‌مصرف برای دستگاه‌های بدون فن)',
+        gen: 'معماری Amber Lake Y (عرضه اواخر ۲۰۱۸)',
+        suffix: 'Y (مصرف فقط ۵ وات — کاملاً بی‌صدا و خنک)',
+        verdict: 'مناسب تبلت‌های ویندوزی و لپ‌تاپ‌های خیلی باریک برای مطالعه و کار سبک.'
+    },
+    'Xeon E5-2680 v4': {
+        brand: 'Intel (اینتل)',
+        tier: 'Xeon (خانواده سرور و ایستگاه‌های کاری مهندسی)',
+        gen: 'معماری Broadwell-EP (عرضه ۲۰۱۶)',
+        suffix: 'E5 (چندهسته‌ای با پشتیبانی از رم ضدخطای ECC)',
+        verdict: 'در سرورها و کیس‌های رندرینگ و مجازی‌سازی استفاده می‌شود؛ برای کار خانگی معمولی طراحی نشده است.'
+    },
     'Apple M4': {
         brand: 'Apple (اپل)',
         tier: 'تراشه اختصاصی ARM با راندمان فوق‌العاده',
@@ -344,5 +392,12 @@ window.generationsData = [
     { brand: 'AMD', series: 'FX / A-Series (قدیمی)', genNum: 0, arch: 'Bulldozer / Piledriver (قبل از Ryzen)', socket: 'AM3+ / FM2+', release: '۲۰۱۱ تا ۲۰۱۵', sortYear: 2012.0, era: 'old', ramTags: ['DDR3'], ramDetail: 'DDR3-1866 / DDR3-2133', example: 'FX-8350 / A10-7850K' },
     { brand: 'Intel', series: 'Core i نسل ۲', genNum: 2, arch: 'Sandy Bridge', socket: 'LGA 1155 / rPGA 988B', release: '💻 و 🖥️ ژانویه ۲۰۱۱', sortYear: 2011.05, era: 'old', ramTags: ['DDR3'], ramDetail: 'DDR3-1333', example: 'Core i7-2600K / i5-2400' },
     { brand: 'Intel', series: 'Core i نسل ۱', genNum: 1, arch: 'Nehalem / Westmere', socket: 'LGA 1156 / LGA 1366', release: 'نوامبر ۲۰۰۸ تا ژانویه ۲۰۱۰', sortYear: 2009.5, era: 'old', ramTags: ['DDR3'], ramDetail: 'DDR3-1066 / DDR3-1333', example: 'Core i7-920 / i5-750' },
+    { brand: 'Intel', series: 'Pentium (Gold / Silver / Dual-Core)', genNum: 0, arch: 'معماری‌های مختلف اقتصادی اینتل', socket: 'LGA / BGA (بسته به نسل)', release: '۲۰۰۶ تا ۲۰۲۲ (بعداً سری N)', sortYear: 2020.5, era: 'mid', ramTags: ['DDR4', 'DDR3'], ramDetail: 'DDR3 / DDR4-2666 تا 3200', example: 'Pentium Gold 7505 / G7400 / N6000' },
+    { brand: 'Intel', series: 'Celeron (سری N / J / G)', genNum: 0, arch: 'اقتصادی‌ترین خانواده اینتل', socket: 'BGA / LGA (بسته به نسل)', release: '۲۰۰۶ تا ۲۰۲۲ (بعداً سری N)', sortYear: 2019.8, era: 'mid', ramTags: ['DDR4', 'DDR3'], ramDetail: 'DDR3L / DDR4-2400 تا 2933', example: 'Celeron N4020 / N4500 / G5905' },
+    { brand: 'AMD', series: 'Athlon (Gold / Silver / 3000G)', genNum: 0, arch: 'Zen / Dali (رقیب Celeron و Pentium)', socket: 'AM4 / FP5', release: '۲۰۱۸ تا ۲۰۲۳', sortYear: 2019.2, era: 'mid', ramTags: ['DDR4'], ramDetail: 'DDR4-2400 تا 2666', example: 'Athlon 3000G / Gold 3150U' },
+    { brand: 'Intel', series: 'Core M (m3 / m5 / m7)', genNum: 0, arch: 'Broadwell-Y تا Amber Lake-Y (بدون فن)', socket: 'BGA (فوق‌کم‌مصرف ۵ وات)', release: '۲۰۱۴ تا ۲۰۱۹', sortYear: 2018.6, era: 'mid', ramTags: ['DDR3', 'DDR4'], ramDetail: 'LPDDR3-1866 / DDR3L', example: 'Core m3-8100Y / m5-6Y54' },
+    { brand: 'Intel', series: 'Xeon (سرور و ایستگاه کاری)', genNum: 0, arch: 'E3 / E5 / W / Scalable', socket: 'LGA 2011 / 2066 / 4677', release: '۲۰۱۱ تا ۲۰۲۵ (همیشگی)', sortYear: 2021.0, era: 'new', ramTags: ['DDR5', 'DDR4', 'DDR3'], ramDetail: 'DDR3 / DDR4 / DDR5 ECC (ضدخطا)', example: 'Xeon E5-2680 v4 / W-10885M' },
+    { brand: 'AMD', series: 'Ryzen Threadripper (ورک‌استیشن)', genNum: 0, arch: 'Zen تا Zen 4 (۲۴ تا ۹۶ هسته)', socket: 'sTRX4 / sTR5', release: '۲۰۱۷ تا ۲۰۲۵', sortYear: 2023.7, era: 'new', ramTags: ['DDR5', 'DDR4'], ramDetail: 'DDR4 / DDR5 چهار و هشت‌کاناله ECC', example: 'Threadripper 3960X / 7970X' },
+    { brand: 'Intel', series: 'Atom (نت‌بوک و مینی‌دستگاه قدیمی)', genNum: 0, arch: 'Bonnell / Silvermont (فوق‌کم‌مصرف)', socket: 'BGA (لحیم‌شده)', release: '۲۰۰۸ تا ۲۰۱۶', sortYear: 2013.0, era: 'old', ramTags: ['DDR3'], ramDetail: 'DDR2 / DDR3L-1600', example: 'Atom x5-Z8350 / N2600' },
     { brand: 'Intel', series: 'Core 2 Duo / Quad', genNum: 0, arch: 'معماری Core (قبل از سری i)', socket: 'LGA 775', release: 'ژوئیه ۲۰۰۶ تا ۲۰۰۹', sortYear: 2007.5, era: 'old', ramTags: ['DDR3'], ramDetail: 'DDR2-800 (و اواخر DDR3-1333)', example: 'Core 2 Quad Q6600 / E8400' }
 ];
