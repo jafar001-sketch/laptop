@@ -7,6 +7,19 @@ window.selectSidePort = function (key) {
     const box = document.getElementById('side-port-detail');
     if (!item || !box) return;
     box.innerHTML = `<strong style="color:#38bdf8; display:block; margin-bottom:4px;">${item.title}</strong><p style="font-size:0.83rem; color:#e2e8f0;">${item.desc}</p>`;
+
+    // هایلایت کردن درگاه انتخاب‌شده روی تصویر SVG و دکمه‌های لمسی سریع
+    document.querySelectorAll('.port-hotspot').forEach(el => {
+        el.classList.toggle('active', el.dataset.port === key);
+    });
+    document.querySelectorAll('[data-pbtn]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.pbtn === key);
+    });
+
+    const activeBtn = document.querySelector(`[data-pbtn="${key}"]`);
+    if (activeBtn && typeof activeBtn.scrollIntoView === 'function') {
+        activeBtn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+    }
 };
 
 function renderPortsGrid() {
