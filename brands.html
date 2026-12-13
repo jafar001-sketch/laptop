@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بخش ۳: دایرةالمعارف ۲۲ برند لپ‌تاپ (جهانی و ژاپنی)</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="brands">
+    <header id="site-header" class="site-header"></header>
+
+    <section class="hero hero-compact">
+        <div class="container">
+            <div class="hero-inner">
+                <span class="hero-pill">بخش سوم • شناخت تولیدکنندگان و سری‌ها</span>
+                <h1>دایرةالمعارف ۲۲ برند لپ‌تاپ (۱۴ برند جهانی + ۸ برند اصیل ژاپنی)</h1>
+                <p>کشور سازنده، پرچم، تمام سری‌های اقتصادی، اداری، گیمینگ، صنعتی و مدل‌های شاخص هر برند</p>
+            </div>
+        </div>
+    </section>
+
+    <main class="container">
+        <section class="section-card">
+            <div class="inner-box">
+                <div class="grid-2" style="margin-bottom: 12px;">
+                    <div>
+                        <label style="font-size:0.78rem; font-weight:700; display:block; margin-bottom:4px;">🔍 جستجوی برند، سری یا مدل:</label>
+                        <input type="text" id="brand-search-input" class="input-control" placeholder="مثلاً: ThinkPad، ROG، Toughbook، LAVIE، اپل، ژاپن..." oninput="filterBrands()">
+                    </div>
+                    <div>
+                        <label style="font-size:0.78rem; font-weight:700; display:block; margin-bottom:4px;">👁️ حالت نمایش:</label>
+                        <div style="display:flex; gap:8px;">
+                            <button class="pill-btn active-blue" id="brand-view-cards" onclick="setBrandView('cards')">🗂️ نمای کارت‌های جزئی</button>
+                            <button class="pill-btn" id="brand-view-table" onclick="setBrandView('table')">📊 نمای جدول فشرده</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="margin-bottom: 10px; padding-top: 10px; border-top: 1px solid var(--border-light);">
+                    <span style="font-size:0.78rem; font-weight:700; color:var(--text-muted); display:block; margin-bottom:6px;">🏳️ فیلتر بر اساس کشور مبدأ:</span>
+                    <div style="display:flex; flex-wrap:wrap; gap:6px;" id="brand-country-btns">
+                        <button class="pill-btn active" data-bcountry="all" onclick="setBrandCountry('all')">همه کشورها (۲۲ برند)</button>
+                        <button class="pill-btn" data-bcountry="Japan" onclick="setBrandCountry('Japan')">🇯🇵 ژاپن (۸ برند)</button>
+                        <button class="pill-btn" data-bcountry="USA" onclick="setBrandCountry('USA')">🇺🇸 آمریکا (۴ برند)</button>
+                        <button class="pill-btn" data-bcountry="Taiwan" onclick="setBrandCountry('Taiwan')">🇹🇼 تایوان (۴ برند)</button>
+                        <button class="pill-btn" data-bcountry="China" onclick="setBrandCountry('China')">🇨🇳 چین (۳ برند)</button>
+                        <button class="pill-btn" data-bcountry="Korea" onclick="setBrandCountry('Korea')">🇰🇷 کره جنوبی (۲ برند)</button>
+                        <button class="pill-btn" data-bcountry="Singapore" onclick="setBrandCountry('Singapore')">🇸🇬 سنگاپور / آمریکا</button>
+                    </div>
+                </div>
+
+                <div style="padding-top: 10px; border-top: 1px solid var(--border-light);">
+                    <span style="font-size:0.78rem; font-weight:700; color:var(--text-muted); display:block; margin-bottom:6px;">🎯 فیلتر بر اساس کاربرد سری‌ها:</span>
+                    <div style="display:flex; flex-wrap:wrap; gap:6px;" id="brand-cat-btns">
+                        <button class="pill-btn active-blue" data-bcat="all" onclick="setBrandCat('all')">همه کاربردها</button>
+                        <button class="pill-btn" data-bcat="budget" onclick="setBrandCat('budget')">💰 اقتصادی و روزمره</button>
+                        <button class="pill-btn" data-bcat="business" onclick="setBrandCat('business')">💼 اداری و دانشجویی</button>
+                        <button class="pill-btn" data-bcat="gaming" onclick="setBrandCat('gaming')">🎮 گیمینگ و سنگین</button>
+                        <button class="pill-btn" data-bcat="creator" onclick="setBrandCat('creator')">🎨 طراحی و مهندسی</button>
+                        <button class="pill-btn" data-bcat="luxury" onclick="setBrandCat('luxury')">✨ لوکس و فوق‌سبک</button>
+                        <button class="pill-btn" data-bcat="rugged" onclick="setBrandCat('rugged')">🛡️ فوق‌مقاوم و نظامی</button>
+                    </div>
+                </div>
+
+                <div style="margin-top:10px; font-size:0.78rem; color:var(--text-muted);">
+                    نمایش <strong id="brand-visible-count" style="color:var(--text-main);">0</strong> برند و <strong id="series-visible-count" style="color:var(--primary);">0</strong> سری/زیربرند
+                </div>
+            </div>
+
+            <div id="brands-container" style="margin-top: 18px; display: flex; flex-direction: column; gap: 16px;"></div>
+
+            <div class="callout callout-blue" style="flex-direction: column; margin-top: 22px;">
+                <div style="font-weight: 900; font-size: 0.95rem;">🇯🇵 نکات ویژه درباره برندهای اصیل بازار ژاپن (NEC, Panasonic, Fujitsu, Dynabook, Frontier, EPSON, Diginnos, VAIO):</div>
+                <div class="grid-3" style="width: 100%; margin-top: 8px;">
+                    <div style="background:var(--bg-card); padding:12px; border-radius:10px; border:1px solid var(--primary-border);">
+                        <strong>🪶 سبکی باورنکردنی (زیر ۷۵۰ گرم)</strong>
+                        <p style="font-size:0.78rem; color:var(--text-secondary); margin-top:4px;">مدل‌هایی مثل Fujitsu LIFEBOOK UH و NEC LAVIE NEXTREME به دلیل فرهنگ رفت‌وآمد با قطار در ژاپن، جزو سبک‌ترین لپ‌تاپ‌های جهان هستند.</p>
+                    </div>
+                    <div style="background:var(--bg-card); padding:12px; border-radius:10px; border:1px solid var(--primary-border);">
+                        <strong>🏭 سیستم سفارش‌سازی BTO</strong>
+                        <p style="font-size:0.78rem; color:var(--text-secondary); margin-top:4px;">برندهای Frontier، EPSON Direct و Diginnos (Thirdwave) لپ‌تاپ‌ها را به صورت سفارشی در خاک ژاپن مونتاژ می‌کنند.</p>
+                    </div>
+                    <div style="background:var(--bg-card); padding:12px; border-radius:10px; border:1px solid var(--primary-border);">
+                        <strong>⌨️ نکته مهم کیبورد JIS در استوک</strong>
+                        <p style="font-size:0.78rem; color:var(--text-secondary); margin-top:4px;">لپ‌تاپ‌های وارداتی از بازار ژاپن معمولاً چیدمان کیبورد ژاپنی (JIS) دارند که کلید Space کوچک‌تر و حروف ژاپنی روی کلیدها دارند.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="page-pager">
+            <a href="generations.html" class="pager-link">→ بخش ۲: جدول نسل‌ها و رم DDR</a>
+            <a href="ports.html" class="pager-link">بخش ۴: راهنمای پورت‌ها و USB ←</a>
+        </div>
+    </main>
+
+    <footer id="site-footer"></footer>
+    <script src="assets/js/app.js"></script>
+    <script src="assets/js/data/brands-data.js"></script>
+    <script src="assets/js/pages/brands.js"></script>
+</body>
+</html>

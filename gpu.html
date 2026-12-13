@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بخش ۵: مرجع کامل کارت گرافیک (GPU)</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="gpu">
+    <header id="site-header" class="site-header"></header>
+
+    <section class="hero hero-compact">
+        <div class="container">
+            <div class="hero-inner">
+                <span class="hero-pill">بخش پنجم • پردازش تصویر، بازی و تدوین</span>
+                <h1>مرجع کامل کارت گرافیک لپ‌تاپ (GPU) و رمزگشای مدل‌ها</h1>
+                <p>تفاوت گرافیک آنبرد و مجزا، توان مصرفی (TGP)، کلید MUX Switch و جدول رده‌بندی ۱۸ گرافیک شاخص</p>
+            </div>
+        </div>
+    </section>
+
+    <main class="container">
+        <section class="section-card">
+            <div class="dark-panel" style="margin-top: 0;">
+                <div style="text-align:center; margin-bottom:14px;">
+                    <span style="font-size:0.75rem; color:#fbbf24; font-weight:700;">مقایسه معماری حافظه</span>
+                    <h2 style="font-size:1.05rem; font-weight:800;">گرافیک آنبرد (حافظه مشترک RAM) در برابر گرافیک مجزا (حافظه اختصاصی VRAM)</h2>
+                </div>
+                <div class="grid-2">
+                    <div class="dark-card-sub">
+                        <div style="font-size:0.8rem; font-weight:800; color:#38bdf8; text-align:center; margin-bottom:6px;">۱. گرافیک آنبرد / مجتمع (Integrated GPU)</div>
+                        <svg viewBox="0 0 360 135" style="width:100%; height:130px;">
+                            <rect x="15" y="20" width="165" height="95" rx="12" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+                            <text x="97" y="42" fill="#bae6fd" font-size="11" font-weight="bold" text-anchor="middle">تراشه پردازنده (CPU)</text>
+                            <rect x="28" y="54" width="139" height="48" rx="8" fill="#0284c7" fill-opacity="0.35" stroke="#7dd3fc" stroke-width="1.5"/>
+                            <text x="97" y="76" fill="#ffffff" font-size="10.5" font-weight="bold" text-anchor="middle">گرافیک مجتمع (iGPU)</text>
+                            <text x="97" y="92" fill="#e0f2fe" font-size="9" text-anchor="middle">بدون حافظه مستقل</text>
+                            <path d="M188 68 H232" stroke="#f59e0b" stroke-width="3" stroke-dasharray="4 3"/>
+                            <polygon points="232,63 242,68 232,73" fill="#f59e0b"/>
+                            <polygon points="190,63 180,68 190,73" fill="#f59e0b"/>
+                            <rect x="245" y="28" width="100" height="80" rx="12" fill="#334155" stroke="#94a3b8" stroke-width="2"/>
+                            <text x="295" y="62" fill="#ffffff" font-size="10.5" font-weight="bold" text-anchor="middle">رم اصلی (RAM)</text>
+                            <text x="295" y="80" fill="#fcd34d" font-size="9" text-anchor="middle">استفاده مشترک</text>
+                        </svg>
+                        <p style="font-size:0.78rem; color:#cbd5e1; text-align:center;">کم‌مصرف، سبک و اقتصادی؛ از رم اصلی سیستم قرض می‌گیرد.</p>
+                    </div>
+                    <div class="dark-card-sub">
+                        <div style="font-size:0.8rem; font-weight:800; color:#34d399; text-align:center; margin-bottom:6px;">۲. گرافیک مجزا (Dedicated GPU)</div>
+                        <svg viewBox="0 0 360 135" style="width:100%; height:130px;">
+                            <rect x="15" y="20" width="115" height="42" rx="10" fill="#0f172a" stroke="#64748b" stroke-width="2"/>
+                            <text x="72" y="45" fill="#e2e8f0" font-size="10.5" font-weight="bold" text-anchor="middle">پردازنده (CPU)</text>
+                            <rect x="15" y="73" width="115" height="42" rx="10" fill="#0f172a" stroke="#64748b" stroke-width="2"/>
+                            <text x="72" y="98" fill="#cbd5e1" font-size="10.5" font-weight="bold" text-anchor="middle">رم اصلی (RAM)</text>
+                            <rect x="160" y="18" width="185" height="100" rx="14" fill="#064e3b" stroke="#34d399" stroke-width="2.5"/>
+                            <text x="252" y="42" fill="#6ee7b7" font-size="10.5" font-weight="bold" text-anchor="middle">تراشه مستقل گرافیک (dGPU)</text>
+                            <rect x="176" y="54" width="153" height="52" rx="8" fill="#059669" fill-opacity="0.45" stroke="#a7f3d0" stroke-width="1.5"/>
+                            <text x="252" y="77" fill="#ffffff" font-size="10.5" font-weight="bold" text-anchor="middle">حافظه اختصاصی VRAM</text>
+                            <text x="252" y="94" fill="#d1fae5" font-size="9.5" text-anchor="middle">۴ تا ۲۴ گیگابایت فوق‌سریع</text>
+                        </svg>
+                        <p style="font-size:0.78rem; color:#cbd5e1; text-align:center;">تراشه جداگانه با حافظه اختصاصی و خنک‌کننده مستقل برای بازی و رندر.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dark-panel">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+                    <div>
+                        <span style="font-size:0.75rem; color:#34d399; font-weight:700;">🔍 ابزار تعاملی گرافیک</span>
+                        <h3 style="font-size:1.05rem; font-weight:800;">رمزگشای هوشمند مدل کارت گرافیک (GPU Decoder)</h3>
+                    </div>
+                    <div style="display:flex; flex-wrap:wrap; gap:6px;">
+                        <button class="pill-btn mono ltr" onclick="setGPUPreset('NVIDIA RTX 4060')">RTX 4060</button>
+                        <button class="pill-btn mono ltr" onclick="setGPUPreset('NVIDIA RTX 4050')">RTX 4050</button>
+                        <button class="pill-btn mono ltr" onclick="setGPUPreset('NVIDIA RTX 3050')">RTX 3050</button>
+                        <button class="pill-btn mono ltr" onclick="setGPUPreset('NVIDIA RTX 5070')">RTX 5070</button>
+                        <button class="pill-btn mono ltr" onclick="setGPUPreset('Intel Iris Xe')">Iris Xe</button>
+                        <button class="pill-btn mono ltr" onclick="setGPUPreset('Intel Arc 140V')">Arc 140V</button>
+                        <button class="pill-btn mono ltr" onclick="setGPUPreset('AMD Radeon 780M')">Radeon 780M</button>
+                        <button class="pill-btn mono ltr" onclick="setGPUPreset('Apple M3 Pro')">Apple M3 Pro</button>
+                    </div>
+                </div>
+                <input type="text" id="gpu-decoder-input" class="input-control mono ltr" placeholder="نام گرافیک را بنویسید (مثلاً: RTX 4060، Iris Xe، Arc 140V، 780M، M3 Pro)..." oninput="decodeGPU(this.value)">
+                <div id="gpu-decoder-output" class="dark-card-sub" style="margin-top:12px;"></div>
+            </div>
+
+            <h2 class="sub-heading">💡 ۴ نکته پنهان هنگام خرید لپ‌تاپ گرافیک‌دار</h2>
+            <div class="grid-4">
+                <div class="inner-box">
+                    <h4>۱. ظرفیت VRAM</h4>
+                    <p style="font-size:0.8rem; color:var(--text-secondary);"><strong>4GB:</strong> پایه • <strong>6GB:</strong> اقتصادی • <strong>8GB:</strong> استاندارد طلایی گیمینگ و تدوین • <strong>12GB+:</strong> رندر 3D و هوش مصنوعی.</p>
+                </div>
+                <div class="inner-box">
+                    <h4>۲. توان مصرفی (TGP / وات)</h4>
+                    <p style="font-size:0.8rem; color:var(--text-secondary);">دو لپ‌تاپ با RTX 4060 یکسان نیستند! نسخه 45W برای لپ‌تاپ باریک است و نسخه 115W-140W تا ۲۵٪ فریم بیشتری می‌دهد.</p>
+                </div>
+                <div class="inner-box">
+                    <h4>۳. فناوری DLSS و FSR</h4>
+                    <p style="font-size:0.8rem; color:var(--text-secondary);">بازسازی هوشمند تصویر با هوش مصنوعی که نرخ فریم (FPS) بازی‌ها را بدون افت محسوس کیفیت تا دو برابر می‌کند.</p>
+                </div>
+                <div class="inner-box">
+                    <h4>۴. کلید MUX Switch</h4>
+                    <p style="font-size:0.8rem; color:var(--text-secondary);">مسیر مستقیم بین گرافیک مجزا و نمایشگر ایجاد می‌کند که سرعت بازی را ۵ تا ۱۵ درصد افزایش می‌دهد.</p>
+                </div>
+            </div>
+
+            <h2 class="sub-heading">📊 جدول رده‌بندی ۱۸ کارت گرافیک شاخص لپ‌تاپ</h2>
+            <div class="inner-box">
+                <div class="grid-2">
+                    <input type="text" id="gpu-table-search" class="input-control" placeholder="🔍 جستجوی مدل گرافیک (مثلاً: 4060، 8GB، تدوین، Arc، G1)..." oninput="filterGPUTable()">
+                    <div style="display:flex; flex-wrap:wrap; gap:6px;" id="gpu-brand-btns">
+                        <button class="pill-btn active" data-gpubrand="all" onclick="setGPUBrand('all')">همه برندها (۱۸)</button>
+                        <button class="pill-btn" data-gpubrand="NVIDIA" onclick="setGPUBrand('NVIDIA')">NVIDIA</button>
+                        <button class="pill-btn" data-gpubrand="AMD" onclick="setGPUBrand('AMD')">AMD</button>
+                        <button class="pill-btn" data-gpubrand="Intel" onclick="setGPUBrand('Intel')">Intel</button>
+                        <button class="pill-btn" data-gpubrand="Apple" onclick="setGPUBrand('Apple')">Apple</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>مدل کارت گرافیک</th>
+                            <th>نوع معماری</th>
+                            <th>حافظه (VRAM)</th>
+                            <th>محدوده توان (TGP)</th>
+                            <th>سطح و کاربرد اصلی</th>
+                        </tr>
+                    </thead>
+                    <tbody id="gpu-table-body"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <div class="page-pager">
+            <a href="ports.html" class="pager-link">→ بخش ۴: راهنمای پورت‌ها و USB</a>
+            <a href="advisor.html" class="pager-link">بخش ۶: دستیار خرید و چک‌لیست تست ←</a>
+        </div>
+    </main>
+
+    <footer id="site-footer"></footer>
+    <script src="assets/js/app.js"></script>
+    <script src="assets/js/data/gpu-data.js"></script>
+    <script src="assets/js/pages/gpu.js"></script>
+</body>
+</html>

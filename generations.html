@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بخش ۲: جدول جامع نسل‌های پردازنده و رم DDR</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="generations">
+    <header id="site-header" class="site-header"></header>
+
+    <section class="hero hero-compact">
+        <div class="container">
+            <div class="hero-inner">
+                <span class="hero-pill">بخش دوم • مرجع تاریخی و سازگاری رم</span>
+                <h1>جدول جامع نسل‌های پردازنده (Intel، AMD، Apple M و Snapdragon)</h1>
+                <p>مقایسه کامل سال و ماه عرضه، سوکت، معماری و حداکثر سرعت رسمی رم DDR3 / DDR4 / DDR5 / LPDDR</p>
+            </div>
+        </div>
+    </section>
+
+    <main class="container">
+        <section class="section-card">
+            <div class="grid-3">
+                <div class="inner-box" style="background: var(--purple-soft); border-color: var(--purple-border);">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+                        <span class="badge badge-purple mono ltr">DDR3 / DDR3L</span>
+                        <strong style="font-size:0.8rem; color:var(--purple);">۲۰۰۸ تا اواسط ۲۰۱۵</strong>
+                    </div>
+                    <p style="font-size:0.8rem; color:var(--text-secondary);">اینتل نسل ۱ (Nehalem) تا نسل ۵ (Broadwell) و پردازنده‌های قدیمی AMD سری FX و A-Series.</p>
+                </div>
+                <div class="inner-box" style="background: var(--primary-soft); border-color: var(--primary-border);">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+                        <span class="badge badge-blue mono ltr">DDR4 / LPDDR4X</span>
+                        <strong style="font-size:0.8rem; color:var(--primary-dark);">اوت ۲۰۱۵ تا اواخر ۲۰۲۱</strong>
+                    </div>
+                    <p style="font-size:0.8rem; color:var(--text-secondary);">شروع با اینتل نسل ۶ (Skylake) و AMD Ryzen 1000 تا نسل ۱۱ اینتل و Ryzen 5000 و Apple M1.</p>
+                </div>
+                <div class="inner-box" style="background: var(--emerald-soft); border-color: var(--emerald-border);">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+                        <span class="badge badge-green mono ltr">DDR5 / LPDDR5X</span>
+                        <strong style="font-size:0.8rem; color:var(--emerald);">نوامبر ۲۰۲۱ تا ۲۰۲۶</strong>
+                    </div>
+                    <p style="font-size:0.8rem; color:var(--text-secondary);">اینتل نسل ۱۲ تا Core Ultra سری ۳، AMD Ryzen 6000 به بعد، Apple M2/M3/M4 و Snapdragon X.</p>
+                </div>
+            </div>
+
+            <!-- استعلام سریع سال ساخت و رم -->
+            <div class="dark-panel">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+                    <div>
+                        <span style="font-size:0.75rem; color:#34d399; font-weight:700;">⚡ استعلام سریع سال ساخت و رم</span>
+                        <h3 style="font-size:1.05rem; font-weight:800;">مدل پردازنده را وارد کنید تا سال دقیق و رم سازگارش را ببینید:</h3>
+                    </div>
+                    <div style="display:flex; flex-wrap:wrap; gap:6px;">
+                        <button class="pill-btn mono ltr" onclick="quickGenLookup('i5-1035G1')">i5-1035G1</button>
+                        <button class="pill-btn mono ltr" onclick="quickGenLookup('i7-12700H')">i7-12700H</button>
+                        <button class="pill-btn mono ltr" onclick="quickGenLookup('Ryzen 5 5600X')">Ryzen 5 5600X</button>
+                        <button class="pill-btn mono ltr" onclick="quickGenLookup('Ultra 7 258V')">Ultra 7 258V</button>
+                        <button class="pill-btn mono ltr" onclick="quickGenLookup('Apple M4')">Apple M4</button>
+                        <button class="pill-btn mono ltr" onclick="quickGenLookup('FX-8350')">FX-8350</button>
+                    </div>
+                </div>
+                <input type="text" id="gen-lookup-input" class="input-control mono ltr" placeholder="مثلاً: i5-1035G1 یا i5-10400F یا Ryzen 7 7800X3D یا Apple M3..." oninput="runGenLookup(this.value)">
+                <div id="gen-lookup-result" class="dark-card-sub hidden" style="margin-top:12px;"></div>
+            </div>
+
+            <!-- فیلترهای جدول -->
+            <div class="inner-box" style="margin-top: 20px;">
+                <div class="grid-2" style="margin-bottom: 12px;">
+                    <div>
+                        <label style="font-size:0.78rem; font-weight:700; display:block; margin-bottom:4px;">🔍 جستجو داخل جدول (نسل، سال، ماه، سوکت یا معماری):</label>
+                        <input type="text" id="gen-table-search" class="input-control" placeholder="مثلاً: Ice Lake، G1، AM5، Skylake، نسل 14..." oninput="filterGenTable()">
+                    </div>
+                    <div>
+                        <label style="font-size:0.78rem; font-weight:700; display:block; margin-bottom:4px;">🏢 فیلتر برند و ترتیب زمانی:</label>
+                        <div style="display:flex; flex-wrap:wrap; gap:6px;">
+                            <button class="pill-btn active" data-gbrand="all" onclick="setGenBrand('all')">همه</button>
+                            <button class="pill-btn" data-gbrand="Intel" onclick="setGenBrand('Intel')">Intel</button>
+                            <button class="pill-btn" data-gbrand="AMD" onclick="setGenBrand('AMD')">AMD</button>
+                            <button class="pill-btn" data-gbrand="Apple" onclick="setGenBrand('Apple')">Apple</button>
+                            <button class="pill-btn" data-gbrand="Qualcomm" onclick="setGenBrand('Qualcomm')">Snapdragon</button>
+                            <button class="pill-btn" id="gen-sort-btn" onclick="toggleGenSort()">⬇️ جدیدترین به قدیمی‌ترین</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px; padding-top:10px; border-top:1px solid var(--border-light);">
+                    <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
+                        <span style="font-size:0.78rem; font-weight:700; color:var(--text-muted);">🧩 نسل رم:</span>
+                        <button class="pill-btn active-blue" data-gram="all" onclick="setGenRam('all')">همه</button>
+                        <button class="pill-btn" data-gram="DDR5" onclick="setGenRam('DDR5')">DDR5</button>
+                        <button class="pill-btn" data-gram="DDR4" onclick="setGenRam('DDR4')">DDR4</button>
+                        <button class="pill-btn" data-gram="DDR3" onclick="setGenRam('DDR3')">DDR3</button>
+                        <button class="pill-btn" data-gram="LPDDR" onclick="setGenRam('LPDDR')">LPDDR (کم‌مصرف)</button>
+                    </div>
+                    <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
+                        <span style="font-size:0.78rem; font-weight:700; color:var(--text-muted);">📆 بازه زمانی:</span>
+                        <button class="pill-btn active" data-gera="all" onclick="setGenEra('all')">همه سال‌ها</button>
+                        <button class="pill-btn" data-gera="new" onclick="setGenEra('new')">۲۰۲۱ تا ۲۰۲۶</button>
+                        <button class="pill-btn" data-gera="mid" onclick="setGenEra('mid')">۲۰۱۵ تا ۲۰۲۱</button>
+                        <button class="pill-btn" data-gera="old" onclick="setGenEra('old')">۲۰۰۶ تا ۲۰۱۵</button>
+                    </div>
+                </div>
+                <div style="margin-top:10px; font-size:0.78rem; color:var(--text-muted);">
+                    نمایش <strong id="gen-visible-count" style="color:var(--text-main);">0</strong> نسل پردازنده از <span id="gen-total-count">0</span> مورد
+                </div>
+            </div>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>برند و نسل پردازنده</th>
+                            <th>معماری و سوکت</th>
+                            <th>تاریخ دقیق عرضه (لپ‌تاپ / دسکتاپ)</th>
+                            <th>نوع رم و حداکثر سرعت رسمی</th>
+                            <th>مثال مدل معروف</th>
+                        </tr>
+                    </thead>
+                    <tbody id="gen-table-body"></tbody>
+                </table>
+            </div>
+
+            <div class="grid-3" style="margin-top: 18px;">
+                <div class="inner-box">
+                    <h4>🔒 قانون ۱: عدم سازگاری فیزیکی</h4>
+                    <p style="font-size:0.8rem; color:var(--text-secondary);">ماژول‌های DDR3، DDR4 و DDR5 بریدگی متفاوتی دارند و روی مادربرد یکدیگر نصب نمی‌شوند.</p>
+                </div>
+                <div class="inner-box">
+                    <h4>🔄 قانون ۲: نسل ۱۲ تا ۱۴ اینتل</h4>
+                    <p style="font-size:0.8rem; color:var(--text-secondary);">این سه نسل هم کنترلر DDR4 دارند و هم DDR5؛ اما نوع رم را مادربرد شما تعیین می‌کند.</p>
+                </div>
+                <div class="inner-box">
+                    <h4>📌 قانون ۳: رم لحیم‌شده (LPDDR)</h4>
+                    <p style="font-size:0.8rem; color:var(--text-secondary);">رم‌های LPDDR4X، LPDDR5X و سری V (Lunar Lake) مستقیماً لحیم می‌شوند، مصرف کمتری دارند اما قابل ارتقا نیستند.</p>
+                </div>
+            </div>
+        </section>
+
+        <div class="page-pager">
+            <a href="basics.html" class="pager-link">→ بخش ۱: اصول و پسوندهای CPU</a>
+            <a href="brands.html" class="pager-link">بخش ۳: دایرةالمعارف ۲۲ برند ←</a>
+        </div>
+    </main>
+
+    <footer id="site-footer"></footer>
+    <script src="assets/js/app.js"></script>
+    <script src="assets/js/data/cpu-data.js"></script>
+    <script src="assets/js/pages/generations.js"></script>
+</body>
+</html>
