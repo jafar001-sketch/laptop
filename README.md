@@ -4,8 +4,9 @@
 
 ## بخش‌های سایت
 
-- [`index.html`](index.html): صفحه اصلی و فهرست ورود سریع به ۶ بخش تخصصی
-- [`basics.html`](basics.html): اصول سخت‌افزار، رمزگشای پیشرفته CPU و تمام پسوندهای Intel و AMD (شامل **G1 / G4 / G7**، **Y**، **M/MQ/HQ/HK**، **V**، **N-Series**، **X3D** و راز رقم سوم Ryzen)
+- [`index.html`](index.html): صفحه اصلی و فهرست ورود سریع به ۷ بخش تخصصی
+- [`fundamentals.html`](fundamentals.html): بخش ۰ — مبانی اولیه و ساده برای تازه‌کارها: واحدهای داده (**Bit / Byte / KB / MB / GB / TB**) با مبدل سریع، جدول رزولوشن‌ها (**HD / WXGA / Full HD / WUXGA / 2K / 4K**)، فرق RAM و SSD، هسته/GHz، سیستم‌عامل، وای‌فای و باتری
+- [`basics.html`](basics.html): بخش ۱ — اصول سخت‌افزار، رمزگشای پیشرفته CPU و تمام پسوندهای Intel و AMD (شامل **G1 / G4 / G7**، **Y**، **M/MQ/HQ/HK**، **V**، **N-Series**، **X3D**، **Athlon / Ryzen AI / Threadripper** و راز رقم سوم Ryzen)
 - [`generations.html`](generations.html): جدول جامع ۳۶ نسل پردازنده Intel، AMD (شامل FX/A-Series)، Apple Silicon (M1–M4) و Snapdragon X با تاریخ عرضه و سازگاری رم DDR3/DDR4/DDR5/LPDDR
 - [`brands.html`](brands.html): دایرةالمعارف ۲۲ برند لپ‌تاپ (۱۴ برند جهانی + ۸ برند اصیل ژاپنی)
 - [`ports.html`](ports.html): شبیه‌ساز تعاملی لبه لپ‌تاپ، رسم SVG دوازده پورت و راهنمای کد رنگ USB

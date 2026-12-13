@@ -75,7 +75,10 @@
                         <button class="pill-btn mono ltr" onclick="setGPUPreset('NVIDIA RTX 5070')">RTX 5070</button>
                         <button class="pill-btn mono ltr" onclick="setGPUPreset('Intel Iris Xe')">Iris Xe</button>
                         <button class="pill-btn mono ltr" onclick="setGPUPreset('Intel Arc 140V')">Arc 140V</button>
+                        <button class="pill-btn mono ltr" onclick="setGPUPreset('AMD Radeon Vega 8')">Vega 8</button>
                         <button class="pill-btn mono ltr" onclick="setGPUPreset('AMD Radeon 780M')">Radeon 780M</button>
+                        <button class="pill-btn mono ltr" onclick="setGPUPreset('AMD Radeon 890M')">Radeon 890M</button>
+                        <button class="pill-btn mono ltr" onclick="setGPUPreset('AMD Radeon RX 7600S')">RX 7600S</button>
                         <button class="pill-btn mono ltr" onclick="setGPUPreset('Apple M3 Pro')">Apple M3 Pro</button>
                     </div>
                 </div>
@@ -103,12 +106,12 @@
                 </div>
             </div>
 
-            <h2 class="sub-heading">📊 جدول رده‌بندی ۱۸ کارت گرافیک شاخص لپ‌تاپ</h2>
+            <h2 class="sub-heading">📊 جدول رده‌بندی کارت‌های گرافیک شاخص (NVIDIA، AMD، Intel و Apple)</h2>
             <div class="inner-box">
                 <div class="grid-2">
-                    <input type="text" id="gpu-table-search" class="input-control" placeholder="🔍 جستجوی مدل گرافیک (مثلاً: 4060، 8GB، تدوین، Arc، G1)..." oninput="filterGPUTable()">
+                    <input type="text" id="gpu-table-search" class="input-control" placeholder="🔍 جستجوی مدل گرافیک (مثلاً: 4060، Vega، 780M، RX 7600S، Arc، G1)..." oninput="filterGPUTable()">
                     <div style="display:flex; flex-wrap:wrap; gap:6px;" id="gpu-brand-btns">
-                        <button class="pill-btn active" data-gpubrand="all" onclick="setGPUBrand('all')">همه برندها (۱۸)</button>
+                        <button class="pill-btn active" data-gpubrand="all" onclick="setGPUBrand('all')">همه برندها (۲۱)</button>
                         <button class="pill-btn" data-gpubrand="NVIDIA" onclick="setGPUBrand('NVIDIA')">NVIDIA</button>
                         <button class="pill-btn" data-gpubrand="AMD" onclick="setGPUBrand('AMD')">AMD</button>
                         <button class="pill-btn" data-gpubrand="Intel" onclick="setGPUBrand('Intel')">Intel</button>

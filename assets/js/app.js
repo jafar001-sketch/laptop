@@ -6,13 +6,14 @@
     let fontInjected = false;
 
     const NAV_ITEMS = [
-        { id: 'home', href: 'index.html', label: '🏠 خانه و فهرست بخش‌ها' },
-        { id: 'basics', href: 'basics.html', label: '۱. اصول، پسوندهای CPU (G1 تا HX)' },
+        { id: 'home', href: 'index.html', label: '🏠 خانه' },
+        { id: 'fundamentals', href: 'fundamentals.html', label: '۰. مبانی (GB/MB و رزولوشن)' },
+        { id: 'basics', href: 'basics.html', label: '۱. پردازنده (G1 تا HX و AMD)' },
         { id: 'generations', href: 'generations.html', label: '۲. جدول نسل‌ها و رم DDR' },
-        { id: 'brands', href: 'brands.html', label: '۳. دایرةالمعارف ۲۲ برند' },
-        { id: 'ports', href: 'ports.html', label: '۴. راهنمای پورت‌ها و USB' },
-        { id: 'gpu', href: 'gpu.html', label: '۵. مرجع کارت گرافیک' },
-        { id: 'advisor', href: 'advisor.html', label: '۶. دستیار خرید و چک‌لیست تست' }
+        { id: 'brands', href: 'brands.html', label: '۳. ۲۲ برند لپ‌تاپ' },
+        { id: 'ports', href: 'ports.html', label: '۴. پورت‌ها و USB' },
+        { id: 'gpu', href: 'gpu.html', label: '۵. کارت گرافیک (GPU)' },
+        { id: 'advisor', href: 'advisor.html', label: '۶. دستیار خرید و تست' }
     ];
 
     function applyTheme(theme) {
@@ -144,6 +145,7 @@
                 <div class="container">
                     <strong>مرجع جامع و هوشمند سخت‌افزار کامپیوتر و لپ‌تاپ</strong> — نسخه چندبخشی و بهینه‌شده برای GitHub Pages •
                     <a href="index.html">صفحه اصلی</a> •
+                    <a href="fundamentals.html">مبانی و رزولوشن</a> •
                     <a href="basics.html">پسوندهای CPU</a> •
                     <a href="generations.html">نسل‌ها و رم</a> •
                     <a href="brands.html">برندها</a> •

@@ -177,6 +177,26 @@ window.cpuSuffixesData = [
         title: 'امنیت سازمانی و تراشه کنسول‌های گیمینگ',
         desc: 'PRO: مخصوص لپ‌تاپ‌های تجاری مثل ThinkPad و EliteBook با امنیت پیشرفته. Z1/Z2 Extreme: تراشه‌های اختصاصی کنسول‌های دستی مانند ROG Ally و Legion Go.',
         example: 'Ryzen 7 PRO 7840U / Ryzen Z1 Extreme'
+    },
+    {
+        vendor: 'AMD',
+        group: 'legacy',
+        code: 'Athlon / A-Series',
+        badgeCls: 'badge-slate',
+        subtitle: 'اقتصادی و قدیمی AMD',
+        title: 'مناسب کارهای خیلی ساده و بودجه کم',
+        desc: 'Athlon رقیب Celeron/Pentium اینتل برای وب‌گردی و تایپ ساده است. سری A و FX هم پردازنده‌های قدیمی‌تر قبل از Ryzen (عصر DDR3) هستند.',
+        example: 'Athlon Gold 3150U / FX-8350'
+    },
+    {
+        vendor: 'AMD',
+        group: 'desktop',
+        code: 'Ryzen AI / Threadripper',
+        badgeCls: 'badge-purple',
+        subtitle: 'هوش مصنوعی و ورک‌استیشن',
+        title: 'نسل جدید لپ‌تاپ و ایستگاه کاری فوق‌قوی',
+        desc: 'Ryzen AI (سری ۳۰۰ و ۴۰۰) نسل جدید لپ‌تاپ‌های AMD با واحد هوش مصنوعی NPU است. Threadripper هم مخصوص سیستم‌های بسیار حرفه‌ای رندرینگ و سرور است.',
+        example: 'Ryzen AI 9 HX 370 / Threadripper 7970X'
     }
 ];
 
@@ -250,6 +270,27 @@ window.cpuPresets = {
         gen: 'سری ۷۰۰۰ ظاهری — اما رقم سوم «۲» یعنی معماری قدیمی‌تر Zen 2',
         suffix: 'U (بسیار کم‌مصرف و مناسب کارهای روزمره سبک)',
         verdict: 'هشدار خرید: گول عدد ۷۰۰۰ را نخورید! از نظر قدرت پردازشی ضعیف‌تر از Ryzen 5 5500U/7530U است.'
+    },
+    'Ryzen 5 5600X': {
+        brand: 'AMD (ای‌ام‌دی)',
+        tier: 'Ryzen 5 (محبوب‌ترین پردازنده اقتصادی دسکتاپ)',
+        gen: 'سری ۵۰۰۰ دسکتاپ (Zen 3 — نوامبر ۲۰۲۰، سوکت AM4، رم DDR4)',
+        suffix: 'X (کلاک بالاتر از نسخه معمولی؛ نیازمند کارت گرافیک مجزا)',
+        verdict: 'یکی از خوش‌قیمت‌ترین انتخاب‌ها برای کیس گیمینگ و طراحی میان‌رده.'
+    },
+    'Ryzen 7 7800X3D': {
+        brand: 'AMD (ای‌ام‌دی)',
+        tier: 'Ryzen 7 (افسانه‌ای در گیمینگ دسکتاپ)',
+        gen: 'سری ۷۰۰۰ دسکتاپ (Zen 4 — سوکت AM5، فقط رم DDR5)',
+        suffix: 'X3D (کش سه‌بعدی 3D V-Cache برای حداکثر فریم در بازی)',
+        verdict: 'بهترین گزینه تخصصی برای گیمرهای دسکتاپ با مصرف برق بهینه.'
+    },
+    'Ryzen AI 9 HX 370': {
+        brand: 'AMD (ای‌ام‌دی)',
+        tier: 'Ryzen AI 9 (پرچمدار جدید لپ‌تاپ AMD)',
+        gen: 'سری AI 300 (Strix Point / Zen 5 — ژوئیه ۲۰۲۴)',
+        suffix: 'HX (قدرت بسیار بالا + گرافیک آنبرد فوق‌قوی Radeon 890M + موتور هوش مصنوعی NPU)',
+        verdict: 'رقیب جدی Core Ultra و Apple M Pro در لپ‌تاپ‌های باریک و حرفه‌ای.'
     },
     'Intel N100': {
         brand: 'Intel (اینتل)',
