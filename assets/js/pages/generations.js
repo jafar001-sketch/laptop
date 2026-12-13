@@ -32,7 +32,7 @@ function renderGenTable() {
     if (totalEl) totalEl.textContent = window.generationsData.length;
 
     if (list.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; padding:24px; color:var(--text-muted);">موردی با این فیلترها پیدا نشد.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="5" class="table-empty-cell" style="text-align:center; padding:24px; color:var(--text-muted);">موردی با این فیلترها پیدا نشد.</td></tr>';
         return;
     }
 
@@ -50,10 +50,10 @@ function renderGenTable() {
         return `
             <tr>
                 <td><span class="badge ${brandCls}">${item.brand}</span><div style="font-weight:800; margin-top:4px;">${item.series}</div></td>
-                <td><strong>${item.arch}</strong><div style="font-size:0.75rem; color:var(--text-muted);">سوکت: <span class="mono ltr">${item.socket}</span></div></td>
-                <td style="font-weight:700;">${item.release}</td>
-                <td><div style="margin-bottom:4px;">${ramBadges}</div><div style="font-size:0.75rem; color:var(--text-secondary);">${item.ramDetail}</div></td>
-                <td><span class="badge badge-slate mono ltr">${item.example}</span></td>
+                <td data-label="معماری و سوکت"><strong>${item.arch}</strong><div style="font-size:0.75rem; color:var(--text-muted);">سوکت: <span class="mono ltr">${item.socket}</span></div></td>
+                <td data-label="تاریخ عرضه" style="font-weight:700;">${item.release}</td>
+                <td data-label="نوع رم و سرعت"><div style="margin-bottom:4px;">${ramBadges}</div><div style="font-size:0.75rem; color:var(--text-secondary);">${item.ramDetail}</div></td>
+                <td data-label="مثال مدل معروف"><span class="badge badge-slate mono ltr">${item.example}</span></td>
             </tr>
         `;
     }).join('');

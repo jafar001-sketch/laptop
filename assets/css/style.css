@@ -972,3 +972,329 @@ footer a:hover {
 .hidden {
     display: none !important;
 }
+
+/* =====================================================================
+   بهینه‌سازی ویژه موبایل (Mobile UI & Responsive Card-Tables)
+   ===================================================================== */
+.mobile-swipe-hint {
+    display: none;
+    font-size: 0.74rem;
+    color: #93c5fd;
+    background: rgba(59, 130, 246, 0.14);
+    border: 1px solid rgba(147, 197, 253, 0.28);
+    border-radius: 10px;
+    padding: 5px 10px;
+    margin-bottom: 8px;
+    text-align: center;
+}
+
+.preset-scroll-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+@media (max-width: 767px) {
+    body {
+        font-size: 14.5px;
+        line-height: 1.8;
+    }
+
+    .container {
+        padding: 0 12px;
+    }
+
+    /* هدر فشرده‌تر و مرتب‌تر روی موبایل */
+    .header-top {
+        padding: 10px 0 8px;
+        gap: 8px;
+    }
+
+    .brand-logo {
+        width: 38px;
+        height: 38px;
+        border-radius: 10px;
+    }
+
+    .brand-title {
+        font-size: 0.94rem;
+    }
+
+    .brand-sub {
+        font-size: 0.72rem;
+        line-height: 1.4;
+    }
+
+    .header-actions {
+        width: 100%;
+        justify-content: space-between;
+        gap: 6px;
+    }
+
+    .status-badge {
+        font-size: 0.7rem;
+        padding: 4px 9px;
+        flex: 1 1 auto;
+        justify-content: center;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .theme-btn,
+    .btn-advisor-jump {
+        min-height: 36px;
+        padding: 6px 10px;
+        font-size: 0.75rem;
+        white-space: nowrap;
+        justify-content: center;
+    }
+
+    /* نوار ناوبری افقی نرم */
+    .nav-bar {
+        padding: 6px 0 9px;
+        -webkit-overflow-scrolling: touch;
+        scroll-snap-type: x proximity;
+    }
+
+    .nav-link {
+        font-size: 0.78rem;
+        padding: 7px 11px;
+        scroll-snap-align: center;
+        flex-shrink: 0;
+    }
+
+    /* بخش هیرو */
+    .hero {
+        padding: 24px 0 28px;
+    }
+
+    .hero-compact {
+        padding: 20px 0 22px;
+    }
+
+    .hero h1 {
+        font-size: 1.32rem;
+        line-height: 1.5;
+    }
+
+    .hero p {
+        font-size: 0.86rem;
+    }
+
+    .stat-box {
+        padding: 10px 8px;
+    }
+
+    .stat-num {
+        font-size: 1.05rem;
+    }
+
+    /* کارت‌های بخش */
+    main {
+        padding: 16px 0 40px;
+        gap: 18px;
+    }
+
+    .section-card {
+        padding: 16px 14px;
+        border-radius: 18px;
+    }
+
+    .section-header {
+        gap: 10px;
+        padding-bottom: 14px;
+        margin-bottom: 16px;
+    }
+
+    .section-icon {
+        width: 42px;
+        height: 42px;
+        font-size: 1.25rem;
+        border-radius: 12px;
+    }
+
+    .section-title {
+        font-size: 1.12rem;
+    }
+
+    .section-desc {
+        font-size: 0.81rem;
+    }
+
+    .dark-panel {
+        padding: 14px;
+        border-radius: 16px;
+    }
+
+    .inner-box {
+        padding: 13px;
+    }
+
+    .plain-tip {
+        padding: 13px 14px;
+    }
+
+    .hub-card {
+        padding: 16px;
+    }
+
+    /* دکمه‌های فیلتر و ورودی‌های لمسی راحت */
+    .pill-btn {
+        min-height: 36px;
+        padding: 6px 11px;
+        font-size: 0.76rem;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .input-control,
+    .select-control {
+        font-size: 16px; /* جلوگیری از زوم خودکار در آیفون */
+        padding: 10px 12px;
+    }
+
+    /* ردیف دکمه‌های نمونه سریع: اسکرول افقی به‌جای اشغال نصف صفحه */
+    .preset-scroll-row {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        padding-bottom: 4px;
+        width: 100%;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+    }
+
+    .preset-scroll-row::-webkit-scrollbar {
+        display: none;
+    }
+
+    .preset-scroll-row .pill-btn {
+        flex-shrink: 0;
+        white-space: nowrap;
+    }
+
+    .mobile-swipe-hint {
+        display: block;
+    }
+
+    /* تبدیل جدول‌های بزرگ به کارت‌های مرتب و خوانا روی موبایل */
+    .table-wrap {
+        border: none;
+        background: transparent;
+        overflow: visible;
+        margin-top: 12px;
+    }
+
+    table.mobile-cards,
+    table.mobile-cards thead,
+    table.mobile-cards tbody,
+    table.mobile-cards tr,
+    table.mobile-cards td {
+        display: block;
+        width: 100%;
+    }
+
+    table.mobile-cards thead {
+        display: none;
+    }
+
+    table.mobile-cards tbody {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    table.mobile-cards tbody tr {
+        background: var(--bg-card);
+        border: 1px solid var(--border-color);
+        border-radius: 14px;
+        padding: 12px 13px;
+        box-shadow: var(--shadow-sm);
+    }
+
+    table.mobile-cards tbody tr:hover {
+        background: var(--bg-card);
+    }
+
+    table.mobile-cards tbody td {
+        padding: 7px 0;
+        border-bottom: 1px dashed var(--border-light);
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+        text-align: right;
+        word-break: break-word;
+    }
+
+    table.mobile-cards tbody td:first-child {
+        padding-top: 0;
+        padding-bottom: 9px;
+        border-bottom: 1px solid var(--border-color);
+        margin-bottom: 4px;
+    }
+
+    table.mobile-cards tbody td:last-child {
+        padding-bottom: 0;
+        border-bottom: none;
+    }
+
+    table.mobile-cards tbody td[data-label]::before {
+        content: attr(data-label);
+        font-size: 0.72rem;
+        font-weight: 800;
+        color: var(--text-muted);
+    }
+
+    table.mobile-cards tbody td.table-empty-cell {
+        display: block;
+        text-align: center;
+        border-bottom: none;
+        padding: 20px 10px;
+    }
+
+    table.mobile-cards tbody td.table-empty-cell::before {
+        content: none;
+    }
+
+    table.mobile-cards .badge {
+        white-space: normal;
+        line-height: 1.45;
+    }
+
+    /* دکمه‌های درس قبل و بعد روی موبایل */
+    .page-pager {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+    }
+
+    .pager-link {
+        width: 100%;
+        justify-content: center;
+        text-align: center;
+        padding: 11px 14px;
+        font-size: 0.84rem;
+    }
+
+    /* کاهش ارتفاع دیاگرام‌های SVG روی گوشی */
+    .dark-card-sub svg {
+        max-height: 120px;
+    }
+}
+
+@media (max-width: 420px) {
+    .grid-5 {
+        grid-template-columns: 1fr;
+    }
+
+    .header-actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .status-badge {
+        grid-column: 1 / -1;
+    }
+}

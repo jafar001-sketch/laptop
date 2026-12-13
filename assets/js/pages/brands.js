@@ -41,17 +41,17 @@ function renderBrands() {
                 rows += `
                     <tr>
                         <td><strong>${b.nameFa} (${b.nameEn})</strong><div style="font-size:0.75rem; color:var(--text-muted);">${b.flag} ${b.countryFa}</div></td>
-                        <td><strong class="mono ltr">${s.name}</strong></td>
-                        <td><span class="badge badge-slate mono ltr">${s.models}</span></td>
-                        <td><span class="badge ${cm.cls}">${cm.text}</span></td>
-                        <td style="font-size:0.8rem; color:var(--text-secondary);">${s.desc}</td>
+                        <td data-label="سری"><strong class="mono ltr">${s.name}</strong></td>
+                        <td data-label="مدل‌های شاخص"><span class="badge badge-slate mono ltr">${s.models}</span></td>
+                        <td data-label="کاربرد"><span class="badge ${cm.cls}">${cm.text}</span></td>
+                        <td data-label="توضیح" style="font-size:0.8rem; color:var(--text-secondary);">${s.desc}</td>
                     </tr>
                 `;
             });
         });
         container.innerHTML = `
             <div class="table-wrap" style="margin-top:0;">
-                <table>
+                <table class="mobile-cards">
                     <thead><tr><th>برند و کشور</th><th>سری</th><th>مدل‌های شاخص</th><th>کاربرد</th><th>توضیح</th></tr></thead>
                     <tbody>${rows}</tbody>
                 </table>

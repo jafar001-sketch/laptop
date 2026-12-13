@@ -79,7 +79,7 @@ function renderGPUTable() {
     });
 
     if (list.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; padding:20px; color:var(--text-muted);">مدلی با این مشخصات پیدا نشد.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="5" class="table-empty-cell" style="text-align:center; padding:20px; color:var(--text-muted);">مدلی با این مشخصات پیدا نشد.</td></tr>';
         return;
     }
 
@@ -88,10 +88,10 @@ function renderGPUTable() {
         return `
             <tr>
                 <td><span class="badge ${bCls}">${r.brand}</span> <strong class="mono ltr" style="margin-right:6px;">${r.model}</strong></td>
-                <td>${r.type}</td>
-                <td class="mono ltr" style="font-weight:700;">${r.vram}</td>
-                <td class="mono ltr">${r.tgp}</td>
-                <td>${r.tier}</td>
+                <td data-label="نوع معماری">${r.type}</td>
+                <td data-label="حافظه (VRAM)" class="mono ltr" style="font-weight:700;">${r.vram}</td>
+                <td data-label="محدوده توان (TGP)" class="mono ltr">${r.tgp}</td>
+                <td data-label="سطح و کاربرد اصلی">${r.tier}</td>
             </tr>
         `;
     }).join('');

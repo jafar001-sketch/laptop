@@ -77,15 +77,15 @@ function renderResolutionsTable() {
     tbody.innerHTML = resolutionsData.map(r => `
         <tr>
             <td><strong class="mono ltr">${r.name}</strong></td>
-            <td class="mono ltr" style="font-weight:800; color:var(--primary-dark);">${r.px}</td>
-            <td><span class="badge badge-slate mono ltr">${r.ratio}</span></td>
-            <td style="min-width:130px;">
+            <td data-label="ابعاد پیکسلی" class="mono ltr" style="font-weight:800; color:var(--primary-dark);">${r.px}</td>
+            <td data-label="نسبت تصویر"><span class="badge badge-slate mono ltr">${r.ratio}</span></td>
+            <td data-label="سطح وضوح" style="min-width:130px; width:100%;">
                 <span class="badge ${r.badge}" style="margin-bottom:4px;">${r.sharpness}</span>
-                <div class="progress-bar-wrap" style="height:6px;">
+                <div class="progress-bar-wrap" style="height:6px; width:100%;">
                     <div class="progress-bar-fill" style="width:${r.bar}%;"></div>
                 </div>
             </td>
-            <td style="font-size:0.81rem; color:var(--text-secondary);">${r.desc}</td>
+            <td data-label="توضیح ساده" style="font-size:0.81rem; color:var(--text-secondary);">${r.desc}</td>
         </tr>
     `).join('');
 }

@@ -169,5 +169,11 @@
         renderSharedLayout();
         applyTheme(getSavedTheme());
         detectConnectivityAndLoadFont();
+
+        // در موبایل، لینک درس فعال به‌طور خودکار در مرکز نوار ناوبری نمایش داده شود
+        const activeNav = document.querySelector('.nav-link.active');
+        if (activeNav && typeof activeNav.scrollIntoView === 'function') {
+            activeNav.scrollIntoView({ behavior: 'auto', block: 'nearest', inline: 'center' });
+        }
     });
 })();
